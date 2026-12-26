@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Week">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>My Week</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f5;--card:#fff;--ink:#202520;--muted:#7b837c;--line:#e8ebe7;--green:#426b53;--green-soft:#eaf1eb;--accent:#dce9df;--shadow:0 8px 28px rgba(31,45,34,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:620px;margin:0 auto;min-height:100svh;padding:env(safe-area-inset-top) 18px calc(96px + env(safe-area-inset-bottom))}
+header{padding:22px 2px 18px;display:flex;align-items:center;justify-content:space-between} .brand{font-size:25px;font-weight:750;letter-spacing:-.8px}.brand span{color:var(--green)}.subtle{color:var(--muted);font-size:13px;margin-top:4px}
+.iconbtn{border:1px solid var(--line);background:var(--card);width:42px;height:42px;border-radius:14px;color:var(--ink);font-size:19px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#eceedf;padding:4px;border-radius:15px;margin-bottom:20px}.tabs button{border:0;background:transparent;color:var(--muted);padding:11px 6px;border-radius:12px;font-size:14px;font-weight:650}.tabs button.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px #1d2b2010}
+.view{display:none}.view.active{display:block}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 14px}.sectionhead h1{font-size:23px;letter-spacing:-.6px;margin:0}.date-nav{display:flex;align-items:center;gap:8px}.date-nav button{border:1px solid var(--line);background:#fff;border-radius:11px;width:34px;height:34px}.weeklabel{font-size:13px;color:var(--muted);font-weight:600;min-width:100px;text-align:center}
+.daystrip{display:flex;gap:7px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}.daystrip::-webkit-scrollbar{display:none}.daypill{flex:1;min-width:39px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 3px;text-align:center;color:var(--muted)}.daypill strong{display:block;color:var(--ink);font-size:14px;margin-top:5px}.daypill small{font-size:10px}.daypill.selected{background:var(--green);border-color:var(--green);color:#e8f1e9}.daypill.selected strong{color:#fff}.daypill.done:after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:#83b18e;margin:5px auto 0}
+.card{background:var(--card);border:1px solid #edf0ec;border-radius:20px;padding:17px;margin-bottom:12px;box-shadow:var(--shadow)}.cardtop{display:flex;align-items:center;gap:13px}.symbol{width:44px;height:44px;display:grid;place-items:center;background:var(--green-soft);border-radius:14px;font-size:21px}.grow{flex:1;min-width:0}.cardtitle{font-weight:700;font-size:16px}.hint{font-size:12px;color:var(--muted);margin-top:3px}.toggle{border:0;border-radius:99px;background:#eef0ed;color:#6d756e;padding:9px 15px;font-size:13px;font-weight:700;min-width:76px}.toggle.yes{background:var(--green);color:white}
+.entryrow{display:flex;align-items:center;justify-content:space-between;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}.entryrow label{font-size:13px;color:var(--muted)}.number{display:flex;align-items:center;gap:8px}.number input{width:82px;border:1px solid var(--line);border-radius:11px;padding:9px 8px;text-align:right;font-weight:700;color:var(--ink);background:#fbfcfa;outline:none}.number input:focus{border-color:#86a58e}.unit{font-size:12px;color:var(--muted);width:28px}
+.savehint{font-size:12px;color:var(--muted);text-align:center;padding:8px}
+.summarygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}.metric .value{font-size:25px;font-weight:750;letter-spacing:-.7px}.metric .label{font-size:12px;color:var(--muted);margin-top:4px}.metric .detail{font-size:11px;color:var(--green);margin-top:8px}
+.progresscard{background:#eaf1eb;border-radius:20px;padding:18px;margin:12px 0 16px}.progresshead{display:flex;justify-content:space-between;align-items:center;font-weight:700}.progressbar{height:8px;border-radius:99px;background:#d3e1d6;margin-top:13px;overflow:hidden}.progressbar span{display:block;height:100%;background:var(--green);border-radius:99px}
+.weekrow{display:grid;grid-template-columns:48px 1fr 54px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.weekrow:last-child{border:0}.barbg{height:7px;background:#eff1ee;border-radius:99px;overflow:hidden}.bar{height:100%;background:#73957b;border-radius:99px}.weekrow .val{text-align:right;font-weight:700}
+.statsection{margin-top:18px}.statsection h3{font-size:15px;margin:0 0 10px}.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+footer{margin-top:24px;text-align:center;color:var(--muted);font-size:11px}
+.bottomnote{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 25%);pointer-events:none}.bottominner{max-width:584px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 15px;font-size:12px;color:var(--muted);text-align:center;box-shadow:var(--shadow)}
+.backup{display:flex;gap:9px;margin-top:16px}.backup button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 8px;font-size:12px;font-weight:650;color:var(--ink)}
+input[type=file]{display:none}
+@media(min-width:560px){.app{padding-left:28px;padding-right:28px}.summarygrid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">my <span>week</span></div><div class="subtle">Kleine Schritte. Jede Woche.</div></div><button class="iconbtn" id="backupTop" aria-label="Backup">↗</button></header>
+<nav class="tabs"><button class="active" data-tab="today">Heute</button><button data-tab="week">Woche</button><button data-tab="stats">Statistik</button></nav>
+<section id="today" class="view active">
+ <div class="sectionhead"><h1 id="todayTitle">Dein Tag</h1><div class="date-nav"><button id="prevDay">‹</button><span class="weeklabel" id="dateLabel"></span><button id="nextDay">›</button></div></div>
+ <div class="daystrip" id="daystrip"></div>
+ <div class="card"><div class="cardtop"><div class="symbol">🏋️</div><div class="grow"><div class="cardtitle">Sport</div><div class="hint">Hast du heute Sport gemacht?</div></div><button class="toggle" id="sportToggle">Nein</button></div></div>
+ <div class="card"><div class="cardtop"><div class="symbol">📖</div><div class="grow"><div class="cardtitle">Lesen</div><div class="hint">Wie viele Seiten hast du gelesen?</div></div></div><div class="entryrow"><label>Gelesene Seiten</label><div class="number"><input id="pages" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="0"><span class="unit">Seiten</span></div></div></div>
+ <div class="card"><div class="cardtop"><div class="symbol">🧠</div><div class="grow"><div class="cardtitle">Kopfarbeit</div><div class="hint">Etwas für deinen Kopf getan?</div></div><button class="toggle" id="brainToggle">Nein</button></div></div>
+ <div class="card"><div class="cardtop"><div class="symbol">🎓</div><div class="grow"><div class="cardtitle">Universität</div><div class="hint">Wie lange hast du für die Uni gelernt/gearbeitet?</div></div></div><div class="entryrow"><label>Aufgewendete Zeit</label><div class="number"><input id="hours" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="0"><span class="unit">Std.</span></div></div></div>
+ <div class="savehint" id="savehint">Wird automatisch auf diesem iPhone gespeichert.</div>
+</section>
+<section id="week" class="view">
+ <div class="sectionhead"><h1>Deine Woche</h1><div class="date-nav"><button id="prevWeek">‹</button><span class="weeklabel" id="weekLabel"></span><button id="nextWeek">›</button></div></div>
+ <div class="progresscard"><div class="progresshead"><span>Deine Woche auf einen Blick</span><span id="completion">0/28</span></div><div class="hint">Erfasste Aktivitäten und Werte</div><div class="progressbar"><span id="completionBar" style="width:0%"></span></div></div>
+ <div class="summarygrid" id="weekMetrics"></div>
+ <div class="card"><div class="cardtitle">Tage im Überblick</div><div id="weekRows"></div></div>
+</section>
+<section id="stats" class="view">
+ <div class="sectionhead"><h1>Statistik</h1></div>
+ <div class="subtle" style="margin:0 2px 15px">Deine Entwicklung über die Zeit</div>
+ <div class="summarygrid" id="allMetrics"></div>
+ <div class="card statsection"><h3>Deine letzten Wochen</h3><div id="history"></div></div>
+ <div class="card statsection"><h3>Datensicherung</h3><div class="hint">Exportiere deine Einträge regelmäßig, damit du sie bei einem Gerätewechsel oder Löschen der Websitedaten wiederherstellen kannst.</div><div class="backup"><button id="exportBtn">↓ Backup exportieren</button><button id="importBtn">↑ Backup importieren</button><input id="importFile" type="file" accept="application/json"></div></div>
+</section>
+<footer>Deine Daten bleiben lokal auf diesem Gerät.</footer>
+</div>
+<div class="bottomnote"><div class="bottominner">✨ Jeder kleine Fortschritt zählt.</div></div>
+<script>
+const DB_NAME='my-week-db', STORE='days'; let db, selectedDate=new Date(), weekOffset=0, currentTab='today';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromKey=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const monday=d=>{let x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const addDays=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=d=>new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit'}).format(d);
+const weekday=d=>new Intl.DateTimeFormat('de-DE',{weekday:'short'}).format(d).replace('.','');
+const fullDate=d=>new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(d);
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'date'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
+function getDay(k){return new Promise(resolve=>{let r=db.transaction(STORE).objectStore(STORE).get(k);r.onsuccess=()=>resolve(r.result||{date:k,sport:false,brain:false,pages:0,hours:0});r.onerror=()=>resolve({date:k,sport:false,brain:false,pages:0,hours:0})})}
+function getAll(){return new Promise(resolve=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>resolve([])})}
+function saveDay(v){return new Promise((resolve,reject)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+let dayData;
+async function loadDay(){dayData=await getDay(key(selectedDate));renderToday()}
+function renderToday(){
+ $('todayTitle').textContent=weekday(selectedDate).replace(/^./,c=>c.toUpperCase());$('dateLabel').textContent=fmt(selectedDate);$('pages').value=dayData.pages||'';$('hours').value=dayData.hours||'';
+ setToggle('sportToggle',dayData.sport);setToggle('brainToggle',dayData.brain);
+ let start=monday(selectedDate);$('daystrip').innerHTML='';
+ for(let i=0;i<7;i++){let d=addDays(start,i),k=key(d);getDay(k).then(v=>{let el=document.querySelector(`[data-date="${k}"]`);if(el&&(v.sport||v.brain||v.pages||v.hours))el.classList.add('done')});
+ let b=document.createElement('button');b.className='daypill'+(key(d)===key(selectedDate)?' selected':'');b.dataset.date=k;b.innerHTML=`<small>${weekday(d)}</small><strong>${d.getDate()}</strong>`;b.onclick=()=>{selectedDate=d;loadDay()};$('daystrip').appendChild(b)}
+}
+function setToggle(id,val){let b=$(id);b.textContent=val?'Ja':'Nein';b.classList.toggle('yes',!!val)}
+async function update(field,value){dayData[field]=value;dayData.date=key(selectedDate);await saveDay(dayData);$('savehint').textContent='✓ Gespeichert';setTimeout(()=>$('savehint').textContent='Wird automatisch auf diesem iPhone gespeichert.',1200);renderToday()}
+$('sportToggle').onclick=()=>update('sport',!dayData.sport);$('brainToggle').onclick=()=>update('brain',!dayData.brain);
+$('pages').addEventListener('change',e=>update('pages',Math.max(0,Math.floor(Number(e.target.value)||0))));
+$('hours').addEventListener('change',e=>update('hours',Math.min(24,Math.max(0,Number(e.target.value)||0))));
+$('prevDay').onclick=()=>{selectedDate=addDays(selectedDate,-1);loadDay()};$('nextDay').onclick=()=>{selectedDate=addDays(selectedDate,1);loadDay()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));currentTab=b.dataset.tab;if(currentTab==='week')renderWeek();if(currentTab==='stats')renderStats()});
+$('prevWeek').onclick=()=>{weekOffset--;renderWeek()};$('nextWeek').onclick=()=>{weekOffset++;renderWeek()};
+async function weekData(offset=0){let start=addDays(monday(new Date()),offset*7),arr=[];for(let i=0;i<7;i++)arr.push(await getDay(key(addDays(start,i))));return {start,arr}}
+function metrics(arr){let sport=arr.filter(x=>x.sport).length,brain=arr.filter(x=>x.brain).length,pages=arr.reduce((s,x)=>s+(+x.pages||0),0),hours=arr.reduce((s,x)=>s+(+x.hours||0),0);return {sport,brain,pages,hours,avgPages:pages/7,avgHours:hours/7}}
+const metric=(value,label,detail)=>`<div class="metric"><div class="value">${value}</div><div class="label">${label}</div><div class="detail">${detail}</div></div>`;
+async function renderWeek(){let {start,arr}=await weekData(weekOffset),m=metrics(arr);$('weekLabel').textContent=`${fmt(start)} – ${fmt(addDays(start,6))}`;$('weekMetrics').innerHTML=metric(`${m.sport}/7`,'Sporttage','Tage mit Bewegung')+metric(`${m.avgPages.toFixed(1)}`,'Seiten / Tag',`${m.pages} Seiten insgesamt`)+metric(`${m.brain}/7`,'Kopfarbeit','Tage aktiv')+metric(`${m.avgHours.toFixed(1)} h`,'Uni / Tag',`${m.hours.toFixed(1)} Stunden insgesamt`);
+let count=arr.reduce((s,x)=>s+(x.sport?1:0)+(x.brain?1:0)+((x.pages||0)>0?1:0)+((x.hours||0)>0?1:0),0);$('completion').textContent=`${count}/28`;$('completionBar').style.width=(count/28*100)+'%';
+$('weekRows').innerHTML=arr.map((x,i)=>{let d=addDays(start,i);return `<div class="weekrow"><strong>${weekday(d)}</strong><div><div class="barbg"><div class="bar" style="width:${((x.sport?1:0)+(x.brain?1:0)+((x.pages||0)>0?1:0)+((x.hours||0)>0?1:0))*25}%"></div></div><div class="hint">${x.sport?'Sport · ':''}${x.brain?'Kopf · ':''}${x.pages||0} S. · ${x.hours||0} h</div></div><div class="val">${fmt(d)}</div></div>`}).join('')}
+async function renderStats(){let all=await getAll();let totalDays=all.length,m=metrics(Array.from({length:7},(_,i)=>({sport:false,brain:false,pages:0,hours:0})));let sport=all.filter(x=>x.sport).length,brain=all.filter(x=>x.brain).length,pages=all.reduce((s,x)=>s+(+x.pages||0),0),hours=all.reduce((s,x)=>s+(+x.hours||0),0);$('allMetrics').innerHTML=metric(sport,'Sporttage','Seit Beginn')+metric(pages,'Gelesene Seiten','Seit Beginn')+metric(brain,'Kopfarbeitstage','Seit Beginn')+metric(hours.toFixed(1)+' h','Uni insgesamt','Seit Beginn');
+let weeks=[];for(let off=0;off>-8;off--){let w=await weekData(off);let mm=metrics(w.arr);weeks.push({start:w.start,m:mm})}
+$('history').innerHTML=weeks.map(w=>`<div class="weekrow"><strong>${fmt(w.start)}</strong><div><div class="hint">${w.m.sport} Sporttage · ${w.m.pages} Seiten · ${w.m.hours.toFixed(1)} Uni-h</div></div><div class="val">${w.m.avgPages.toFixed(1)} S./T.</div></div>`).join('')}
+async function exportData(){let data=await getAll();let blob=new Blob([JSON.stringify({app:'My Week',version:1,exportedAt:new Date().toISOString(),days:data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-week-backup.json';a.click();URL.revokeObjectURL(a.href)}
+async function importData(file){try{let obj=JSON.parse(await file.text());if(!obj||!Array.isArray(obj.days))throw Error('Ungültiges Backup');for(let x of obj.days){if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date))continue;await saveDay({date:x.date,sport:!!x.sport,brain:!!x.brain,pages:Math.max(0,Number(x.pages)||0),hours:Math.max(0,Number(x.hours)||0)})}alert('Backup wurde importiert.');await loadDay();if(currentTab==='week')renderWeek();if(currentTab==='stats')renderStats()}catch(e){alert('Das Backup konnte nicht gelesen werden. Bitte eine My Week JSON-Datei auswählen.')} }
+$('exportBtn').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};$('backupTop').onclick=exportData;
+(async()=>{if(!('indexedDB'in window)){alert('Dieser Browser unterstützt die lokale Speicherung nicht.');return}await openDB();await loadDay();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});})();
+</script>
+</body></html>
